@@ -1,9 +1,6 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ChFlag, UsFlag } from "@/components/icons";
-
-type Lang = "en" | "de";
+import { journalPath, type Lang } from "@/lib/journalPaths";
 
 const LANGUAGES = [
   { code: "en" as const, label: "English", Icon: UsFlag },
@@ -11,43 +8,33 @@ const LANGUAGES = [
 ];
 
 /**
- * A post that exists in both languages carries both versions in its HTML, each
- * piece marked `data-lang`; these two flags decide which of them is on show.
- * The switch works on the page that is already there — no route, no reload — and
- * nothing is remembered between visits, which keeps the site's promise that the
- * only thing it stores in your browser is the cart.
- *
- * English is the default, because every post is written in it and only some also
- * have a German version.
+ * For a post that exists in both languages: two links, one to each version.
+ * Each language has its own address (/journal/<slug>/ and /de/journal/<slug>/),
+ * so search engines can index the German version as a German page and a link
+ * shared in either language opens in that language. Nothing is remembered
+ * between visits, which keeps the site's promise that the only thing it stores
+ * in your browser is the cart.
  */
-export default function LanguageSwitch() {
-  const [lang, setLang] = useState<Lang>("en");
-
-  useEffect(() => {
-    for (const el of document.querySelectorAll<HTMLElement>("[data-lang]")) {
-      el.hidden = el.dataset.lang !== lang;
-    }
-  }, [lang]);
-
+export default function LanguageSwitch({ slug, current }: { slug: string; current: Lang }) {
   return (
     <div className="mt-8 flex items-center justify-center gap-2">
       {LANGUAGES.map(({ code, label, Icon }) => (
-        <button
+        <Link
           key={code}
-          type="button"
-          onClick={() => setLang(code)}
-          aria-pressed={lang === code}
+          href={journalPath(slug, code)}
+          hrefLang={code}
           lang={code}
+          aria-current={current === code ? "page" : undefined}
           className={[
             "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.65rem] uppercase tracking-[0.16em] transition-colors duration-200",
-            lang === code
+            current === code
               ? "border-ink/35 bg-ink/8 text-ink"
               : "border-ink/12 bg-ivory/25 text-graphite/65 hover:border-ink/25 hover:text-ink",
           ].join(" ")}
         >
           <Icon size={17} />
           {label}
-        </button>
+        </Link>
       ))}
     </div>
   );

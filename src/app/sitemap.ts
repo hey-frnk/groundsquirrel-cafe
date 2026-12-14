@@ -4,7 +4,17 @@ import {
   getAllShopProducts,
   getStudioProjects,
 } from "@/lib/content";
+import { journalPath, languageAlternates } from "@/lib/journalPaths";
 import { SITE_URL } from "@/lib/seo";
+
+/** The hreflang pair as absolute URLs, which is what a sitemap needs. */
+function absoluteAlternates(slug: string) {
+  return {
+    languages: Object.fromEntries(
+      Object.entries(languageAlternates(slug)).map(([lang, p]) => [lang, `${SITE_URL}${p}`])
+    ),
+  };
+}
 
 /**
  * Emitted as /sitemap.xml at build time — the export is static, so this runs
@@ -22,7 +32,7 @@ const EXCLUDED = ["/shop/thank-you/", "/admin/"];
 
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
-  { path: "/tour/", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/collabs/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/studio/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/shop/", priority: 0.9, changeFrequency: "weekly" },
   { path: "/journal/", priority: 0.8, changeFrequency: "weekly" },
@@ -51,11 +61,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
 
     ...posts.map((post) => ({
-      url: `${SITE_URL}/journal/${post.slug}/`,
+      url: `${SITE_URL}${journalPath(post.slug, "en")}`,
       lastModified: new Date(post.date),
       changeFrequency: "yearly" as const,
       priority: 0.7,
+      alternates: post.hasGerman ? absoluteAlternates(post.slug) : undefined,
     })),
+
+    // The German versions, each with its own address.
+    ...posts
+      .filter((post) => post.hasGerman)
+      .map((post) => ({
+        url: `${SITE_URL}${journalPath(post.slug, "de")}`,
+        lastModified: new Date(post.date),
+        changeFrequency: "yearly" as const,
+        priority: 0.7,
+        alternates: absoluteAlternates(post.slug),
+      })),
 
     ...getAllShopProducts().map((product) => ({
       url: `${SITE_URL}/shop/${product.slug}/`,

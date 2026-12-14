@@ -160,7 +160,7 @@ export function frankPerson() {
 export function collaborationService() {
   return {
     "@type": "Service",
-    "@id": `${SITE_URL}/tour/#collaboration`,
+    "@id": `${SITE_URL}/collabs/#collaboration`,
     name: "Brand collaborations and content creation",
     serviceType: "Content creation, product placement and UGC",
     provider: { "@id": `${SITE_URL}/#organization` },
@@ -168,6 +168,6 @@ export function collaborationService() {
     availableLanguage: ["de", "en"],
     description:
       "Product placement, campfire sessions, pop-up café days and destination storytelling, filmed on the road in a 1992 VW camper. Reels, photography and journal writing for a brand's own channels or ours, in German and English.",
-    url: `${SITE_URL}/tour/`,
+    url: `${SITE_URL}/collabs/`,
   };
 }

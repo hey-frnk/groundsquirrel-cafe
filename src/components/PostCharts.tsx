@@ -20,7 +20,7 @@ function countUp(el: HTMLElement, written: string, duration = 1600) {
   const step = (now: number) => {
     if (!started) started = now;
     const progress = Math.min(1, (now - started) / duration);
-    // The same easing as CountUp on the tour page: fast out of the gate,
+    // The same easing as CountUp on the collabs page: fast out of the gate,
     // settling gently onto the total.
     const value = target * (1 - Math.pow(1 - progress, 4));
     const [w, f] = value.toFixed(decimals).split(".");
@@ -38,7 +38,7 @@ function countUp(el: HTMLElement, written: string, duration = 1600) {
  * The charts arrive finished from the server, so they read correctly with no
  * JavaScript and for anyone who asked for reduced motion. Here they are emptied
  * before the first paint and grow once they scroll into view, in step with the
- * figures on the tour page. A donut also answers hover and keyboard focus: the
+ * figures on the collabs page. A donut also answers hover and keyboard focus: the
  * slice and its legend row light up together and the middle of the ring shows
  * that slice's amount in place of the total.
  */

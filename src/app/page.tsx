@@ -31,7 +31,7 @@ function isPlaceholder(value?: string) {
 
 
 const NAV_LINKS = [
-  { href: "/tour", label: "Tour" },
+  { href: "/collabs", label: "Collabs" },
   { href: "/journal", label: "Journal" },
   { href: "/studio", label: "Studio" },
   { href: "/shop", label: "Shop" },
@@ -45,8 +45,8 @@ const NAV_LINKS = [
  */
 const PLACES: FilmstripItem[] = [
   {
-    href: "/tour",
-    label: "Tour",
+    href: "/collabs",
+    label: "Collabs",
     sub: "The café on wheels, and how to bring your products alive",
     poster: "/images/home/tiles/tour.webp",
     video: "/videos/home/tour.mp4",
@@ -197,7 +197,7 @@ export default function Home() {
                   {home.heroSubline}
                 </p>
                 <div className="mt-9 flex flex-wrap items-center gap-3">
-                  <Link href="/tour" className="btn btn-light">
+                  <Link href="/collabs" className="btn btn-light">
                     Visit the café
                   </Link>
                   <Link href="/journal" className="btn btn-outline-light">
@@ -409,7 +409,7 @@ export default function Home() {
               {home.closingText}
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/tour#book" className="btn btn-light">
+              <Link href="/collabs/#book" className="btn btn-light">
                 Book the café
               </Link>
               <a href={`mailto:${settings.contactEmail}`} className="btn btn-outline-light">

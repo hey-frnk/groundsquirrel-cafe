@@ -1,17 +1,25 @@
 import Link from "next/link";
 import type { JournalAuthor } from "@/lib/content";
+import type { Lang } from "@/lib/journalPaths";
 
 /**
  * Who wrote this. Sits at the end of a post and offers the two things a reader
  * might want next: everything else this person has written, and the longer
  * story about them on the crew page.
  */
-export default function AuthorCard({ author }: { author: JournalAuthor }) {
+export default function AuthorCard({
+  author,
+  lang = "en",
+}: {
+  author: JournalAuthor;
+  lang?: Lang;
+}) {
+  const de = lang === "de";
   const journal = `/journal/?author=${encodeURIComponent(author.author)}`;
 
   return (
     <div className="mt-16 border-t border-ink/10 pt-10">
-      <p className="eyebrow text-center">Written by</p>
+      <p className="eyebrow text-center">{de ? "Geschrieben von" : "Written by"}</p>
 
       <div className="mt-6 flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:gap-7 sm:text-left">
         <Link href={journal} className="group shrink-0">
@@ -39,13 +47,13 @@ export default function AuthorCard({ author }: { author: JournalAuthor }) {
 
           <div className="mt-5 flex flex-wrap justify-center gap-x-8 gap-y-4 sm:justify-start">
             <Link href={journal} className="link-arrow">
-              All stories by {author.author}
+              {de ? "Alle Beiträge von" : "All stories by"} {author.author}
               <span data-arrow aria-hidden>
                 →
               </span>
             </Link>
             <Link href={`/crew/#${author.slug}`} className="link-arrow">
-              Read more about {author.author}
+              {de ? "Mehr über" : "Read more about"} {author.author}
               <span data-arrow aria-hidden>
                 →
               </span>
