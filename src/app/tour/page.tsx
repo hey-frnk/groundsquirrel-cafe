@@ -4,14 +4,14 @@ import Link from "next/link";
  * The collaboration page used to live at /tour/. The export is static and
  * GitHub Pages has no server-side redirects, so the old address answers with
  * this stub instead: an instant meta refresh, which Google treats as a
- * permanent redirect, plus a canonical pointing at the new page. The script
- * carries a link's fragment along (/tour#book lands on /collabs/#book), which
- * the meta refresh alone would drop.
+ * permanent redirect, plus a canonical pointing at the new page. No noindex:
+ * next to a canonical it sends Google a mixed signal that could reach /collabs/.
+ * The script carries a link's fragment along (/tour#book lands on
+ * /collabs/#book), which the meta refresh alone would drop.
  */
 export const metadata = {
   title: "Collabs",
   alternates: { canonical: "/collabs/" },
-  robots: { index: false, follow: true },
 };
 
 const TARGET = "/collabs/";
