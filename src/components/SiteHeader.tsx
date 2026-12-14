@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import CartButton from "@/components/shop/CartButton";
 
 const NAV_LINKS = [
-  { href: "/tour", label: "Tour" },
+  { href: "/collabs", label: "Collabs" },
   { href: "/journal", label: "Journal" },
   { href: "/studio", label: "Studio" },
   { href: "/shop", label: "Shop" },
@@ -17,10 +17,10 @@ const NAV_LINKS = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  // The tour page opens on a full-bleed film, so the bar rides on top of it
+  // The collabs page opens on a full-bleed film, so the bar rides on top of it
   // rather than pushing it down: transparent, cream lettering, and it scrolls
   // away with the hero the way the homepage nav does.
-  const overlay = pathname.startsWith("/tour");
+  const overlay = pathname.startsWith("/collabs");
   const [open, setOpen] = useState(false);
   const [lifted, setLifted] = useState(false);
 

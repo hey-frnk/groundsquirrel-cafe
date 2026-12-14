@@ -701,7 +701,7 @@ html {
   color: color-mix(in srgb, var(--color-graphite) 70%, transparent);
 }
 
-/* Bars, the way the country bars on the tour page are drawn: one rose, on a
+/* Bars, the way the country bars on the collabs page are drawn: one rose, on a
    faint track, growing in turn. The label and its note take a line of their
    own above the bar, so a long list of models never squeezes the bar. */
 .prose .post-bars li {

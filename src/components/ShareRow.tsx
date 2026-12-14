@@ -5,6 +5,7 @@ import {
   WhatsappIcon,
   XIcon,
 } from "@/components/icons";
+import type { Lang } from "@/lib/journalPaths";
 import { SITE_URL } from "@/lib/seo";
 
 /**
@@ -18,17 +19,20 @@ import { SITE_URL } from "@/lib/seo";
  * privacy policy for the same reasoning.
  */
 export default function ShareRow({
-  slug,
+  url,
   title,
   excerpt,
   cover,
+  lang = "en",
 }: {
-  slug: string;
+  /** The full address of the post, in the language being read. */
+  url: string;
   title: string;
   excerpt?: string;
   cover?: string;
+  lang?: Lang;
 }) {
-  const url = `${SITE_URL}/journal/${slug}/`;
+  const de = lang === "de";
   const text = `${title} — The Ground Squirrel Café`;
   const e = encodeURIComponent;
 
@@ -57,7 +61,7 @@ export default function ShareRow({
       href: `https://wa.me/?text=${e(`${text} ${url}`)}`,
     },
     {
-      label: "Email",
+      label: de ? "E-Mail" : "Email",
       Icon: MailIcon,
       href: `mailto:?subject=${e(text)}&body=${e(`${excerpt ? `${excerpt}\n\n` : ""}${url}`)}`,
     },
@@ -65,7 +69,7 @@ export default function ShareRow({
 
   return (
     <div className="mt-14 border-t border-ink/10 pt-8 text-center">
-      <p className="eyebrow">Pass it on</p>
+      <p className="eyebrow">{de ? "Weitersagen" : "Pass it on"}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2.5">
         {targets.map(({ label, Icon, href }) => (
           <a
@@ -73,7 +77,7 @@ export default function ShareRow({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            title={`Share on ${label}`}
+            title={de ? `Auf ${label} teilen` : `Share on ${label}`}
             className="inline-flex items-center gap-2 rounded-full border border-ink/12 bg-ivory/25 px-3.5 py-2 text-[0.65rem] uppercase tracking-[0.16em] text-graphite/75 transition-colors duration-200 hover:border-ink/30 hover:text-ink"
           >
             <Icon size={16} />

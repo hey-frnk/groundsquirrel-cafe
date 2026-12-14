@@ -17,7 +17,7 @@ function isPlaceholder(value: string) {
 }
 
 const EXPLORE = [
-  { href: "/tour", label: "Tour" },
+  { href: "/collabs", label: "Collabs" },
   { href: "/journal", label: "Journal" },
   { href: "/studio", label: "Studio" },
   { href: "/shop", label: "Shop" },

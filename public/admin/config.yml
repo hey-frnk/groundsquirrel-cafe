@@ -428,7 +428,7 @@ collections:
           - { label: "Text Schluss-Abschnitt", name: "closingText", widget: "text" }
 
       - name: "tour_intro"
-        label: "Tour: Einleitung & CTA"
+        label: "Collabs: Einleitung & CTA"
         file: "content/pages/tour-intro.md"
         fields:
           - { label: "Seitentitel", name: "title", widget: "string" }

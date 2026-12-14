@@ -654,7 +654,48 @@ export async function markdownToHtml(
       )
     )
   ));
-  return renderPostCards(renderGalleryStrips(rendered), lang);
+  const withCards = renderPostCards(renderGalleryStrips(rendered), lang);
+  return lazyLoadImages(lang === "de" ? linkGermanVersions(withCards) : withCards);
+}
+
+/**
+ * Lets the browser fetch a post's photos as the reader scrolls toward them
+ * instead of all at once: a long post carries a hundred photos, and without
+ * this every one of them was downloaded before the page settled.
+ *
+ * The first photo stays eager, since it is often in view right away and the
+ * page should not wait for a scroll to show it. Every photo also gets its
+ * intrinsic width and height where the file can be measured, so the browser
+ * reserves the space up front and the text does not jump as photos land.
+ */
+function lazyLoadImages(htmlStr: string): string {
+  let first = true;
+  return htmlStr.replace(/<img\b([^>]*?)\s*\/?>/g, (tag, attrs: string) => {
+    const isFirst = first;
+    first = false;
+    let extra = "";
+    if (!/\sloading=/.test(attrs) && !isFirst) extra += ' loading="lazy"';
+    if (!/\sdecoding=/.test(attrs)) extra += ' decoding="async"';
+    if (!/\swidth=/.test(attrs)) {
+      const src = /\ssrc="([^"#?]+)/.exec(attrs)?.[1];
+      const size = measureImage(src);
+      if (size) extra += ` width="${size.width}" height="${size.height}"`;
+    }
+    return extra ? `<img${attrs}${extra}>` : tag;
+  });
+}
+
+/**
+ * In a German post, a link to another post that also exists in German goes to
+ * that German version, so a reader is not dropped back into English halfway
+ * through. Post cards are included: they are plain links by this point.
+ */
+function linkGermanVersions(htmlStr: string): string {
+  return htmlStr.replace(
+    /href="\/journal\/([a-z0-9-]+)\/?((?:#[^"]*)?)"/g,
+    (match, slug: string, hash: string) =>
+      fs.existsSync(germanPath(slug)) ? `href="/de/journal/${slug}/${hash}"` : match
+  );
 }
 
 /**
@@ -742,6 +783,13 @@ export function getAllJournalPosts(): JournalPost[] {
       };
     })
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+/** Slugs of the posts that have a German version at /de/journal/<slug>/. */
+export function getGermanJournalSlugs(): string[] {
+  return readDir("journal-de")
+    .map((f) => f.replace(/\.md$/, ""))
+    .filter((slug) => fs.existsSync(path.join(CONTENT_DIR, "journal", `${slug}.md`)));
 }
 
 export async function getJournalPost(slug: string) {
