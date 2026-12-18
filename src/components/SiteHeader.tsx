@@ -36,7 +36,9 @@ export default function SiteHeader() {
 
   // The homepage carries its own brand mark and navigation inside the intro
   // film, so the shared header would only duplicate it.
-  if (isHome) return null;
+  // The bio link page is a short list of links already; a menu on top of it
+  // would be a second one.
+  if (isHome || pathname.startsWith("/links")) return null;
 
   return (
     <header

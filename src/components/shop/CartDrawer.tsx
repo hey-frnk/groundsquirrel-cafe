@@ -134,8 +134,8 @@ export default function CartDrawer() {
         aria-modal="true"
         aria-label="Your cart"
         aria-hidden={!isOpen}
-        className={`fixed right-0 top-0 z-[61] flex h-full w-full max-w-sm flex-col border-l border-ink/10 bg-cream shadow-2xl transition-transform duration-300 ease-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed right-0 top-0 z-[61] flex h-full w-full max-w-sm flex-col border-l border-ink/10 bg-cream transition-transform duration-300 ease-out ${
+          isOpen ? "translate-x-0 shadow-2xl" : "translate-x-full"
         }`}
       >
         <header className="flex items-center justify-between border-b border-ink/10 px-6 py-5">

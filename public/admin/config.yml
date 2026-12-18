@@ -404,6 +404,29 @@ collections:
           - { label: "Google: Link zum Bewerten", name: "googleReviewUrl", widget: "string", required: false, hint: "Im Google Business Profile unter 'Rezensionen erhalten' kopieren (beginnt meist mit https://g.page/r/...). Leer oder PLATZHALTER = wird nirgends angezeigt." }
           - { label: "Google: Link zum öffentlichen Profil", name: "googleProfileUrl", widget: "string", required: false, hint: "Link, unter dem man eure Google-Bewertungen lesen kann (z.B. aus Google Maps 'Teilen'). Erscheint im Footer und in den Daten für Google." }
 
+      - name: "links"
+        label: "Link in Bio (/links)"
+        file: "content/pages/links.md"
+        fields:
+          - { label: "Überschrift", name: "title", widget: "string" }
+          - { label: "Zeile darunter", name: "subtitle", widget: "string" }
+          - label: "Feste Links"
+            name: "links"
+            widget: "list"
+            hint: "Vlogs und Blogposts erscheinen von selbst und gehören nicht hierher."
+            fields:
+              - { label: "Text", name: "label", widget: "string" }
+              - { label: "Link", name: "url", widget: "string" }
+              - { label: "Bild (optional)", name: "image", widget: "image", required: false }
+          - label: "Rabattcodes"
+            name: "codes"
+            widget: "list"
+            fields:
+              - { label: "Partner", name: "partner", widget: "string" }
+              - { label: "Rabatt (z.B. 10%)", name: "discount", widget: "string" }
+              - { label: "Code (optional)", name: "code", widget: "string", required: false }
+              - { label: "Link", name: "url", widget: "string" }
+
       - name: "home"
         label: "Startseite"
         file: "content/pages/home.md"
