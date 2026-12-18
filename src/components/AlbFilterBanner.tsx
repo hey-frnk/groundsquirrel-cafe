@@ -14,6 +14,7 @@ import { usePathname } from "next/navigation";
  *
  * Never in the shop: there it slid over the price and the "Add to cart"
  * button, and an ad for another store is the last thing a buyer should see.
+ * Nor on /links, which lists the same code among its own links.
  */
 const STORAGE_KEY = "gsc.albfilter-code.seen";
 const CODE = "weltenhummler";
@@ -42,10 +43,11 @@ export default function AlbFilterBanner() {
   // after the timer, so there is no server markup to disagree with.
   const [onSale] = useState(() => Date.now() < SALE_ENDS);
   const storageKey = onSale ? SALE_STORAGE_KEY : STORAGE_KEY;
-  const inShop = usePathname()?.startsWith("/shop") ?? false;
+  const pathname = usePathname() ?? "";
+  const suppressed = pathname.startsWith("/shop") || pathname.startsWith("/links");
 
   useEffect(() => {
-    if (inShop) return;
+    if (suppressed) return;
 
     // A browser with site data blocked throws on read; that is a reason to show
     // the banner, not to break the page.
@@ -69,7 +71,7 @@ export default function AlbFilterBanner() {
       window.clearTimeout(appear);
       window.clearTimeout(slide);
     };
-  }, [inShop, storageKey]);
+  }, [suppressed, storageKey]);
 
   function dismiss() {
     setShown(false);
@@ -92,7 +94,7 @@ export default function AlbFilterBanner() {
     }
   }
 
-  if (!mounted || inShop) return null;
+  if (!mounted || suppressed) return null;
 
   return (
     <aside

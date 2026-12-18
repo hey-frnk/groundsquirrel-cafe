@@ -792,6 +792,34 @@ export function getGermanJournalSlugs(): string[] {
     .filter((slug) => fs.existsSync(path.join(CONTENT_DIR, "journal", `${slug}.md`)));
 }
 
+/** The title of a post's German version, if it has one. */
+export function getGermanJournalTitle(slug: string): string | undefined {
+  const full = germanPath(slug);
+  if (!fs.existsSync(full)) return undefined;
+  return matter(fs.readFileSync(full, "utf8")).data.title as string | undefined;
+}
+
+export interface Vlog {
+  id: string;
+  title: string;
+  /** YYYY-MM-DD */
+  date: string;
+  url: string;
+  image: string;
+}
+
+/** The newest YouTube vlogs, newest first, as scripts/sync-vlogs.mjs left them. */
+export function getVlogs(): Vlog[] {
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, "vlogs.json"), "utf8");
+  return (JSON.parse(raw) as Pick<Vlog, "id" | "title" | "date">[]).map((vlog) => ({
+    ...vlog,
+    // "The title | Vanlife Griechenland": what follows the bar is for search.
+    title: vlog.title.split(" | ")[0],
+    url: `https://www.youtube.com/watch?v=${vlog.id}`,
+    image: `/images/vlogs/${vlog.id}.webp`,
+  }));
+}
+
 export async function getJournalPost(slug: string) {
   const { data, content } = readEntry<JournalPost>("journal", `${slug}.md`);
   const contentHtml = await markdownToHtml(content);

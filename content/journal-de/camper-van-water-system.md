@@ -26,15 +26,11 @@ Gebaut haben wir es in unseren VW LT35. Gebunden ist das System aber nicht daran
 
 ### Kurz für alle, die nur die Filter suchen
 
-Wir filtern mit dem **Alb Filter Pro Camper Set**, dazu der **Protect Vorfilter** beim Befüllen und die **Nano Keimsperre** vor dem Hahn. Über unseren Link bekommst du zum Black Friday **15 % Rabatt** darauf.
+Wir filtern mit dem **Alb Filter Pro Camper Set**, dazu der **Protect Vorfilter** beim Befüllen und die **Nano Keimsperre** vor dem Hahn. Über unseren Link bekommst du **5 % Rabatt** darauf.
 
-[button:https://alb-filter.com/products/pro-camper-set?sca_ref=10726719.4rW2Z0ZpdK&utm_source=uppromote&utm_medium=socialmedia&utm_campaign=affiliate|Zum Pro Camper Set mit 15 % Rabatt (Werbelink)]
+[button:https://alb-filter.com/products/pro-camper-set?sca_ref=10726719.4rW2Z0ZpdK&utm_source=uppromote&utm_medium=socialmedia&utm_campaign=affiliate|Zum Pro Camper Set mit 5 % Rabatt (Werbelink)]
 
-[highlight]
-
-**Black Friday: 15 % statt 5 %.** Alb Filter hat den Rabatt für unsere Leserinnen und Leser befristet erhöht. Die 15 % gelten auf alle Filter, aber nur **bis zum 30. November 2026**. Der Rabattcode lautet **`weltenhummler`**.
-
-[/highlight]
+**5 % Rabatt** mit dem Code **`weltenhummler`**.
 
 [toc|Inhalt dieses Beitrags]
 
@@ -123,9 +119,9 @@ Als grobe Orientierung gelten für unsere Kartuschen die vom Hersteller angegebe
 
 Gerade beim Vorfilter merken wir, dass die Wasserqualität einen grossen Unterschied macht. Deshalb sind die drei Monate bei uns lediglich ein persönlicher Erfahrungswert und keine allgemeingültige Angabe.
 
-Wenn du gerade ausrechnest, wie oft du nachkaufen musst: Die Ersatzkartuschen bekommst du mit dem Code **`weltenhummler`** und **15 % Rabatt** (Black Friday, nur bis 30. November 2026).
+Wenn du gerade ausrechnest, wie oft du nachkaufen musst: Die Ersatzkartuschen bekommst du mit dem Code **`weltenhummler`** und **5 % Rabatt**.
 
-[button:https://alb-filter.com/products/wasserfilter-kartusche-active?sca_ref=10726719.4rW2Z0ZpdK&utm_source=uppromote&utm_medium=socialmedia&utm_campaign=affiliate|Ersatzkartuschen mit 15 % Rabatt (Werbelink)]
+[button:https://alb-filter.com/products/wasserfilter-kartusche-active?sca_ref=10726719.4rW2Z0ZpdK&utm_source=uppromote&utm_medium=socialmedia&utm_campaign=affiliate|Ersatzkartuschen mit 5 % Rabatt (Werbelink)]
 
 ![eine gebrauchte nano-keimsperre kartusche kurz vor dem austausch](/images/journal/humbaer-water-system/a-used-nano-cartridge.webp)
 *Eine gebrauchte Nano-Keimsperre Kartusche kurz vor dem Austausch*
@@ -151,13 +147,9 @@ Wenn du an einer Stelle bei deinem Vanausbau nicht sparen solltest, dann hier. G
 
 ## Hier geht's zu den Wasserfiltern
 
-[button:https://alb-filter.com/weltenhummler|Zu den Alb Filter Wasserfiltern mit 15 % Rabatt (Werbelink)]
+[button:https://alb-filter.com/weltenhummler|Zu den Alb Filter Wasserfiltern mit 5 % Rabatt (Werbelink)]
 
-[highlight]
-
-**Black Friday: 15 % Rabatt auf alle Filter mit dem Code `weltenhummler`, nur bis zum 30. November 2026.**
-
-[/highlight]
+**5 % Rabatt** mit dem Code **`weltenhummler`**.
 
 Indem du über unseren Link bestellst, sparst du beim Kauf und unterstützt uns gleichzeitig dabei, dass wir noch lange mit Humbär unterwegs sein können. Das würde uns wirklich sehr freuen!
 
