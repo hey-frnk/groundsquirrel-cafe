@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { trackEvent } from "@/lib/analytics";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/shop";
 import { DEFAULT_COUNTRY, SHIP_TO_COUNTRIES } from "@/lib/countries";
@@ -54,6 +55,7 @@ export default function CartDrawer() {
 
   async function checkout() {
     if (!CHECKOUT_URL) return;
+    trackEvent("checkout_started");
     setBusy(true);
     setError(null);
     try {
@@ -79,12 +81,14 @@ export default function CartDrawer() {
       }
       // A 400 names something about this cart (a country we cannot ship to,
       // say) in words meant for the customer. Anything else is on our side.
-      setError(
-        response.status === 400 && body?.error
-          ? { message: `${body.error}.`, orderByEmail: false }
-          : CHECKOUT_DOWN
-      );
+      if (response.status === 400 && body?.error) {
+        setError({ message: `${body.error}.`, orderByEmail: false });
+      } else {
+        trackEvent("checkout_failed");
+        setError(CHECKOUT_DOWN);
+      }
     } catch {
+      trackEvent("checkout_failed");
       setError(CHECKOUT_DOWN);
     }
     setBusy(false);

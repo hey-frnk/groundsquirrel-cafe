@@ -3,6 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { trackEvent } from "@/lib/analytics";
 import { useCart } from "@/lib/cart";
 import {
   choicesFor,
@@ -118,6 +119,7 @@ export default function ProductDetail({
       stripePriceId: variant.stripePriceId,
       shippingProfile: variant.shippingProfile,
     });
+    trackEvent("add_to_cart");
     setJustAdded(true);
     window.setTimeout(() => setJustAdded(false), 1800);
   }

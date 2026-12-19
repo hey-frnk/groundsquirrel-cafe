@@ -114,7 +114,7 @@ export default function RootLayout({
         </CartProvider>
       </body>
       {/* 100% privacy-first analytics — cookieless, no personal data, EU-hosted.
-          Counts page views only; see /datenschutz/. */}
+          Counts page views and a few events (lib/analytics.ts); see /datenschutz/. */}
       <Script src="https://scripts.simpleanalyticscdn.com/latest.js" />
     </html>
   );

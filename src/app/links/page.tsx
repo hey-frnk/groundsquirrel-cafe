@@ -60,16 +60,24 @@ function formatDate(date: string) {
   });
 }
 
+/** "Duschbrocken 🫧" -> "code_click_duschbrocken", so new partners count by themselves. */
+function codeEvent(partner: string) {
+  return `code_click_${partner.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")}`;
+}
+
 /** A link that opens off-site in a new tab and on-site in place. */
 function SmartLink({
   href,
   className,
   sponsored = false,
+  event,
   children,
 }: {
   href: string;
   className?: string;
   sponsored?: boolean;
+  /** Counted on click by the Simple Analytics script. Off-site links only. */
+  event?: string;
   children: React.ReactNode;
 }) {
   if (href.startsWith("/")) {
@@ -85,6 +93,7 @@ function SmartLink({
       target="_blank"
       rel={sponsored ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
       className={className}
+      data-simple-event={event}
     >
       {children}
     </a>
@@ -125,15 +134,17 @@ function Row({
   title,
   note,
   wide = false,
+  event,
 }: {
   href: string;
   image: string;
   title: string;
   note?: string;
   wide?: boolean;
+  event?: string;
 }) {
   return (
-    <SmartLink href={href} className={`${CARD} flex! items-center gap-4 p-2.5`}>
+    <SmartLink href={href} event={event} className={`${CARD} flex! items-center gap-4 p-2.5`}>
       <span
         className={`relative h-20 shrink-0 overflow-hidden rounded-lg bg-ivory/25 ${wide ? "w-32" : "w-20"}`}
       >
@@ -220,7 +231,7 @@ export default function LinksPage() {
 
         {newestVlog && (
           <Section title="neuester vlog" more={{ href: settings.youtubeUrl, label: "alle vlogs" }}>
-            <SmartLink href={newestVlog.url} className={CARD}>
+            <SmartLink href={newestVlog.url} event="vlog_click" className={CARD}>
               <span className="relative block aspect-video bg-ivory/25">
                 <Image
                   src={newestVlog.image}
@@ -253,6 +264,7 @@ export default function LinksPage() {
                 title={vlog.title}
                 note={formatDate(vlog.date)}
                 wide
+                event="vlog_click"
               />
             ))}
           </Section>
@@ -264,6 +276,7 @@ export default function LinksPage() {
               key={item.url}
               href={item.url}
               sponsored
+              event={codeEvent(item.partner)}
               className={`${CARD} flex! items-center gap-4 px-4 py-4`}
             >
               <span className="w-16 shrink-0 rounded-lg bg-blush py-2 text-center font-display text-xl text-ink">

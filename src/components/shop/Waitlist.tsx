@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * "Your country isn't on the list?" — a small form that puts someone on the
@@ -66,7 +67,9 @@ export default function Waitlist({
         }),
       });
       const result = await response.json().catch(() => null);
-      setStatus(response.ok && result?.success ? "done" : "error");
+      const joined = response.ok && result?.success;
+      if (joined) trackEvent("waitlist_joined");
+      setStatus(joined ? "done" : "error");
     } catch {
       setStatus("error");
     }
