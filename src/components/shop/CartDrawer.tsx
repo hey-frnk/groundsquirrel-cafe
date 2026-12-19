@@ -81,12 +81,14 @@ export default function CartDrawer() {
       }
       // A 400 names something about this cart (a country we cannot ship to,
       // say) in words meant for the customer. Anything else is on our side.
-      setError(
-        response.status === 400 && body?.error
-          ? { message: `${body.error}.`, orderByEmail: false }
-          : CHECKOUT_DOWN
-      );
+      if (response.status === 400 && body?.error) {
+        setError({ message: `${body.error}.`, orderByEmail: false });
+      } else {
+        trackEvent("checkout_failed");
+        setError(CHECKOUT_DOWN);
+      }
     } catch {
+      trackEvent("checkout_failed");
       setError(CHECKOUT_DOWN);
     }
     setBusy(false);

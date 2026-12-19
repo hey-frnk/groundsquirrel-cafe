@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Machbarkeitsstudie: the discount code from the Alb Filter collaboration,
@@ -39,6 +40,8 @@ export default function AlbFilterBanner() {
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Coming back from the shop slides it in again; that is not a second showing.
+  const counted = useRef(false);
   // Decided on the client, where the banner lives anyway; it is only rendered
   // after the timer, so there is no server markup to disagree with.
   const [onSale] = useState(() => Date.now() < SALE_ENDS);
@@ -64,7 +67,11 @@ export default function AlbFilterBanner() {
     let slide = 0;
     const appear = window.setTimeout(() => {
       setMounted(true);
-      slide = window.setTimeout(() => setShown(true), 40);
+      slide = window.setTimeout(() => {
+        setShown(true);
+        if (!counted.current) trackEvent("albfilter_banner_shown");
+        counted.current = true;
+      }, 40);
     }, DELAY_MS);
 
     return () => {
@@ -87,6 +94,7 @@ export default function AlbFilterBanner() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(CODE);
+      if (!copied) trackEvent("albfilter_code_copied");
       setCopied(true);
     } catch {
       // Clipboard denied or unavailable — the code is written out in full
@@ -107,7 +115,10 @@ export default function AlbFilterBanner() {
       <div className="mr-3 rounded-l-lg rounded-r-lg border border-ink/10 bg-paper px-5 py-5 shadow-[0_18px_44px_-26px_rgba(74,66,53,0.9)] sm:mr-6">
         <button
           type="button"
-          onClick={dismiss}
+          onClick={() => {
+            trackEvent("albfilter_banner_closed");
+            dismiss();
+          }}
           aria-label="Close"
           className="float-right -mr-1 -mt-1 text-lg leading-none text-graphite/50 transition-colors hover:text-ink"
         >
@@ -154,7 +165,10 @@ export default function AlbFilterBanner() {
           href={`${SHOP_URL}/weltenhummler`}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={dismiss}
+          onClick={() => {
+            trackEvent("albfilter_banner_click");
+            dismiss();
+          }}
           className="link-arrow mt-5"
         >
           To the shop
