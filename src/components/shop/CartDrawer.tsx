@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { trackEvent } from "@/lib/analytics";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/shop";
 import { DEFAULT_COUNTRY, SHIP_TO_COUNTRIES } from "@/lib/countries";
@@ -54,6 +55,7 @@ export default function CartDrawer() {
 
   async function checkout() {
     if (!CHECKOUT_URL) return;
+    trackEvent("checkout_started");
     setBusy(true);
     setError(null);
     try {

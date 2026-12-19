@@ -2,7 +2,7 @@
 title: "Datenschutz"
 ---
 
-*Last updated: August 2026.*
+*Last updated: December 2026.*
 
 ## Who is responsible
 
@@ -16,7 +16,7 @@ This website is operated from Switzerland and personal data is processed in acco
 
 The Ground Squirrel Café is a static website: there is no user login, no database and no contact form. We set **no cookies**, we don't profile you, and we don't track you across websites or over time. The only content from a third party that can set cookies are the interactive trip maps in a few journal posts - and those are loaded only if you click to load them; see "Interactive maps" below. We don't know who you are unless you choose to email us or place an order.
 
-We do count page views, using a privacy-friendly analytics service that works without cookies and without personal data - see "Visitor statistics" below.
+We do count page views and two steps in our shop (adding to the cart, starting checkout), using a privacy-friendly analytics service that works without cookies and without personal data - see "Visitor statistics" below.
 
 The one thing this site stores in your browser is your shopping cart, and only once you put something in it. See "Shop and payments" below.
 
@@ -26,13 +26,14 @@ This site is hosted on **GitHub Pages** (GitHub, Inc., 88 Colin P. Kelly Jr. St,
 
 ## Visitor statistics (Simple Analytics)
 
-To find out how often our pages are read - and nothing more - we use **Simple Analytics**, a privacy-focused analytics service by Simple Analytics B.V., Amsterdam, the Netherlands. To do this, a small script is loaded from `scripts.simpleanalyticscdn.com` on every page.
+To find out how often our pages are read and how often our shop's cart and checkout are used - and nothing more - we use **Simple Analytics**, a privacy-focused analytics service by Simple Analytics B.V., Amsterdam, the Netherlands. To do this, a small script is loaded from `scripts.simpleanalyticscdn.com` on every page.
 
 What this means for you:
 
 - **No cookies and no other storage on your device.** Nothing is written to or read from your browser for analytics purposes, which is why this site shows no cookie banner.
 - **No personal data and no profiles.** Simple Analytics does not store your IP address, does not use device fingerprinting, and does not create a persistent identifier. Individual visitors are not recognised - neither between pages, nor on a later visit, nor across other websites.
 - **What is recorded** is limited to aggregate, non-identifying information about the page view itself: the page visited, the referring website or campaign parameters, and coarse technical details such as country, device type, browser and operating system.
+- **In the shop** we also count how often something is added to a cart and how often a checkout is started. Only the fact that it happened and the page it happened on are recorded, with the same kind of coarse information as for a page view. The list of items in your cart is not sent to Simple Analytics.
 - **Where.** The data is processed and stored on servers in the European Union.
 - **Do Not Track.** If your browser sends a "Do Not Track" signal, Simple Analytics does not count your visit.
 
