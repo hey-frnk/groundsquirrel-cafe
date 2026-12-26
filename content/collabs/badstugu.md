@@ -12,7 +12,7 @@ photos:
     caption: "Cooling off on the step in the low evening sun"
 link: ""
 reel: "https://www.instagram.com/reel/DNnM8XzICo9/"
-order: 3
+order: 5
 ---
 
 Badstugu is a sauna on wheels at the lake in Ål, halfway between Oslo and Bergen, in the Norwegian mountains. We filmed a session there the way we lived it. A place that needs no explaining once you have seen the light on that lake.

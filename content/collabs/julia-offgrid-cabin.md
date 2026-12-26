@@ -12,7 +12,7 @@ photos:
     caption: "Julia on the deck of the green wagon"
 link: ""
 reel: "https://www.instagram.com/reel/DcF775VNBKM/"
-order: 4
+order: 6
 ---
 
 Our friend Julia wanted to know whether her offgrid cabin, deep in the countryside of Småland in Sweden, had it in her to become an Airbnb. So we asked, and the community answered louder than any of us expected: A quiet green wagon in a field turned out to be exactly the kind of place people are looking for.
