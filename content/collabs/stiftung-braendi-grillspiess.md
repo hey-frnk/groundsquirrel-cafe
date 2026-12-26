@@ -12,7 +12,7 @@ photos:
     caption: "Everything on the table afterwards"
 link: ""
 reel: "https://www.instagram.com/reel/DPohjWaD3Ob/"
-order: 2
+order: 4
 ---
 
-An afternoon of cooking over charcoal with Stiftung Brändi's Grillspiess: corn, peppers and mushrooms clamped into the skewer, turned over the grate in the low sun, and eaten off a checked cloth with rice, beans and flatbread. We brought this skewer all the way to Kruger National Park, South Africa, and took the pictures inside one of our most beloved camps, filmed the way the afternoon actually went, fitting naturally into our evening cooking session.
+An afternoon of cooking over charcoal with Stiftung Brändi's Grillspiess: corn, peppers and mushrooms clamped into the skewer, turned over the grate in the low sun, and enjoyed with rice, beans and flatbread. We brought the skewer all the way to Kruger National Park in South Africa and took these pictures in one of our most beloved camps, where it fit naturally into our evening cooking.

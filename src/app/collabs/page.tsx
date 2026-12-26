@@ -344,7 +344,7 @@ export default function CollabsPage() {
                     from its own aspect ratio, so they line up without a single
                     one being cropped to fit a fixed frame. */}
                 <div
-                  className={`grid grid-cols-2 gap-2.5 sm:flex ${
+                  className={`grid grid-cols-2 gap-2.5 sm:flex sm:items-start ${
                     collab.gallery.length === 1 ? "sm:max-w-xs" : ""
                   }`}
                 >
