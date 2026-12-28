@@ -37,9 +37,13 @@ jobs:
         run: npm ci
 
       - name: Fetch the newest vlogs for /links
-        # If YouTube does not answer, the committed vlogs are used instead.
-        continue-on-error: true
-        run: node scripts/sync-vlogs.mjs
+        # If YouTube does not answer, the committed vlogs are used instead. The
+        # error then shows as a warning on the run, instead of passing unnoticed.
+        run: |
+          if ! out=$(node scripts/sync-vlogs.mjs 2>&1); then
+            echo "::warning title=Vlogs not updated::$(echo "$out" | tail -n 3 | tr '\n' ' ')"
+          fi
+          echo "$out"
 
       - name: Build (static export)
         # Baked into the bundle at build time. Until this repository variable is
